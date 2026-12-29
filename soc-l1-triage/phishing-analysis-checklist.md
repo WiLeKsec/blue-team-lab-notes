@@ -1,4 +1,4 @@
-# Phishing — analiza wiadomości i triage SOC L1
+# Phishing - analiza wiadomości i triage SOC L1
 
 ## Założenia i pytania, na które chcę odpowiedzieć
 
@@ -11,34 +11,34 @@
 
 ---
 
-## 1. Wstęp — czym jest phishing i dlaczego nadal jest problemem?
+## 1. Wstęp - czym jest phishing i dlaczego nadal jest problemem?
 
 Mimo rozwoju technologii i coraz bardziej zaawansowanych narzędzi bezpieczeństwa phishing nadal pozostaje jedną z najpopularniejszych i najskuteczniejszych metod ataku w cyberprzestrzeni.
 
 Opiera się przede wszystkim na tzw. socjotechnice (*social engineering*), czyli manipulowaniu, oszukiwaniu i wpływaniu na drugą osobę w taki sposób, aby nakłonić ją do wykonania określonej czynności. Może to być podanie danych logowania, kliknięcie złośliwego linku, otwarcie załącznika czy nawet wykonanie przelewu na konto atakującego.
 
-Dlaczego jest to aż tak skuteczne? Ponieważ zamiast próbować przełamać zabezpieczenia techniczne, atakujący często wykorzystuje najsłabszy element całego procesu — ludzkie zaufanie i nieuwagę.
+Dlaczego jest to aż tak skuteczne? Ponieważ zamiast próbować przełamać zabezpieczenia techniczne, atakujący często wykorzystuje najsłabszy element całego procesu - ludzkie zaufanie i nieuwagę.
 
 ### Najczęstsze typy ataków phishingowych
 
 Zanim przejdę do samej analizy maila, warto rozróżnić kilka pojęć:
 
-- **Phishing** — najczęściej masowe wiadomości podszywające się pod znane firmy, banki czy usługi internetowe. Celem jest zazwyczaj wyłudzenie danych lub nakłonienie użytkownika do wykonania określonej czynności.
-- **Spear phishing** — bardziej ukierunkowany atak, przygotowany z myślą o konkretnej osobie lub organizacji. Wiadomość może zawierać prawdziwe imię, nazwisko, stanowisko czy informacje dotyczące firmy.
-- **Whaling** — odmiana spear phishingu skierowana przede wszystkim do osób na wysokich stanowiskach, np. dyrektorów i członków zarządu.
-- **BEC (*Business Email Compromise*)** — atak polegający na podszywaniu się pod pracownika, przełożonego, kontrahenta lub przejęciu prawdziwego konta pocztowego. Częstym celem jest wyłudzenie pieniędzy, zmiana numeru rachunku bankowego lub uzyskanie poufnych informacji.
-- **Clone phishing** — wykorzystanie wcześniej otrzymanej, prawdziwej wiadomości do stworzenia jej fałszywej kopii, np. z podmienionym załącznikiem lub linkiem.
-- **Smishing / Vishing / Quishing** — odpowiednio phishing za pomocą SMS-ów, rozmów telefonicznych oraz kodów QR.
+- **Phishing** - najczęściej masowe wiadomości podszywające się pod znane firmy, banki czy usługi internetowe. Celem jest zazwyczaj wyłudzenie danych lub nakłonienie użytkownika do wykonania określonej czynności.
+- **Spear phishing** - bardziej ukierunkowany atak, przygotowany z myślą o konkretnej osobie lub organizacji. Wiadomość może zawierać prawdziwe imię, nazwisko, stanowisko czy informacje dotyczące firmy.
+- **Whaling** - odmiana spear phishingu skierowana przede wszystkim do osób na wysokich stanowiskach, np. dyrektorów i członków zarządu.
+- **BEC (*Business Email Compromise*)** - atak polegający na podszywaniu się pod pracownika, przełożonego, kontrahenta lub przejęciu prawdziwego konta pocztowego. Częstym celem jest wyłudzenie pieniędzy, zmiana numeru rachunku bankowego lub uzyskanie poufnych informacji.
+- **Clone phishing** - wykorzystanie wcześniej otrzymanej, prawdziwej wiadomości do stworzenia jej fałszywej kopii, np. z podmienionym załącznikiem lub linkiem.
+- **Smishing / Vishing / Quishing** - odpowiednio phishing za pomocą SMS-ów, rozmów telefonicznych oraz kodów QR.
 
 ### Najczęstsze techniki i sygnały ostrzegawcze (*red flags*) w mailach phishingowych
 
-- **Spoofing adresów i domeny łudząco podobne (*typosquatting*)** — podszywanie się pod zaufane źródło przez wykorzystanie sfałszowanych danych nadawcy lub rejestrację domeny różniącej się od oryginału zaledwie jednym znakiem. Przykładowo `microsof[.]com` zamiast `microsoft[.]com`. Warto też zwracać uwagę na znaki z innych alfabetów, które wizualnie przypominają litery łacińskie (*homograph attack* / IDN).
-- **Nagłe zdarzenia i presja czasu** — tworzenie poczucia zagrożenia, np. informacja o zablokowaniu konta w ciągu 24 godzin albo konieczności natychmiastowego potwierdzenia płatności.
-- **Imitacja brandingu** — w obecnych czasach, przy powszechnej dostępności sztucznej inteligencji, stosunkowo łatwo przygotować stronę łudząco podobną do oryginalnej. Można skopiować logo, kolorystykę, układ strony, a nawet całe formularze logowania. Przykładem są fałszywe strony podszywające się pod Allegro, banki czy popularne usługi internetowe.
-- **Ukryte lub skrócone linki** — adres docelowy może być zamaskowany za przyciskiem, tekstem lub skracaczem URL. Dlatego nie patrzę wyłącznie na to, co widzę w treści wiadomości, ale sprawdzam rzeczywisty adres, do którego prowadzi odnośnik.
-- **Podejrzane załączniki** — pliki udające dokumenty, faktury czy zdjęcia, a w rzeczywistości zawierające złośliwy kod. Przykładem może być `fotografia.pdf.exe` (podwójne rozszerzenie). Trzeba pamiętać, że system Windows może domyślnie ukrywać znane rozszerzenia plików.
-- **Nietypowe prośby** — prośba o podanie hasła, kodu MFA, wykonanie przelewu, zmianę numeru rachunku lub otwarcie dokumentu, którego się nie spodziewaliśmy.
-- **Kody QR** — mogą prowadzić do fałszywych stron logowania, a sam adres docelowy jest mniej widoczny niż w tradycyjnym linku.
+- **Spoofing adresów i domeny łudząco podobne (*typosquatting*)** - podszywanie się pod zaufane źródło przez wykorzystanie sfałszowanych danych nadawcy lub rejestrację domeny różniącej się od oryginału zaledwie jednym znakiem. Przykładowo `microsof[.]com` zamiast `microsoft[.]com`. Warto też zwracać uwagę na znaki z innych alfabetów, które wizualnie przypominają litery łacińskie (*homograph attack* / IDN).
+- **Nagłe zdarzenia i presja czasu** - tworzenie poczucia zagrożenia, np. informacja o zablokowaniu konta w ciągu 24 godzin albo konieczności natychmiastowego potwierdzenia płatności.
+- **Imitacja brandingu** - w obecnych czasach, przy powszechnej dostępności sztucznej inteligencji, stosunkowo łatwo przygotować stronę łudząco podobną do oryginalnej. Można skopiować logo, kolorystykę, układ strony, a nawet całe formularze logowania. Przykładem są fałszywe strony podszywające się pod Allegro, banki czy popularne usługi internetowe.
+- **Ukryte lub skrócone linki** - adres docelowy może być zamaskowany za przyciskiem, tekstem lub skracaczem URL. Dlatego nie patrzę wyłącznie na to, co widzę w treści wiadomości, ale sprawdzam rzeczywisty adres, do którego prowadzi odnośnik.
+- **Podejrzane załączniki** - pliki udające dokumenty, faktury czy zdjęcia, a w rzeczywistości zawierające złośliwy kod. Przykładem może być `fotografia.pdf.exe` (podwójne rozszerzenie). Trzeba pamiętać, że system Windows może domyślnie ukrywać znane rozszerzenia plików.
+- **Nietypowe prośby** - prośba o podanie hasła, kodu MFA, wykonanie przelewu, zmianę numeru rachunku lub otwarcie dokumentu, którego się nie spodziewaliśmy.
+- **Kody QR** - mogą prowadzić do fałszywych stron logowania, a sam adres docelowy jest mniej widoczny niż w tradycyjnym linku.
 
 Warto również zwrócić uwagę na sposób zwracania się do odbiorcy. W phishingu masowym często spotykamy bezosobowe zwroty typu „Drogi Kliencie”, ponieważ wiadomość jest przygotowana do wysyłki do wielu osób jednocześnie.
 
@@ -57,8 +57,8 @@ Nie traktuję jednak tego jako reguły. W przypadku spear phishingu czy BEC wiad
 
 W uproszczeniu wygląda to następująco:
 
-1. Nadawca (np. `jan@firma-a.pl`) tworzy wiadomość w swoim kliencie pocztowym (**MUA** — *Mail User Agent*). Wiadomość trafia za pomocą **SMTP** do serwera obsługującego pocztę nadawcy.
-2. Serwer nadawcy (**MTA** — *Mail Transfer Agent*) sprawdza rekord DNS **MX** (*Mail Exchange*) domeny odbiorcy, aby dowiedzieć się, na jaki serwer należy dostarczyć wiadomość.
+1. Nadawca (np. `jan@firma-a.pl`) tworzy wiadomość w swoim kliencie pocztowym (**MUA** - *Mail User Agent*). Wiadomość trafia za pomocą **SMTP** do serwera obsługującego pocztę nadawcy.
+2. Serwer nadawcy (**MTA** - *Mail Transfer Agent*) sprawdza rekord DNS **MX** (*Mail Exchange*) domeny odbiorcy, aby dowiedzieć się, na jaki serwer należy dostarczyć wiadomość.
 3. Wiadomość jest przekazywana przez **SMTP** do serwera pocztowego odbiorcy. Po drodze może przejść przez dodatkowe bramki bezpieczeństwa, filtry antyspamowe i systemy antywirusowe.
 4. Serwer odbiorcy przyjmuje wiadomość i umieszcza ją w odpowiedniej skrzynce pocztowej.
 5. Odbiorca (np. `anna@firma-b.pl`) odczytuje wiadomość za pomocą aplikacji pocztowej. Do synchronizacji skrzynki najczęściej wykorzystywany jest **IMAP**, natomiast **POP3** tradycyjnie służy do pobierania wiadomości na urządzenie lokalne. W przypadku poczty webowej dostęp odbywa się przez przeglądarkę, najczęściej za pomocą **HTTPS**.
@@ -71,8 +71,8 @@ Każdy mail składa się z nagłówków (*headers*) oraz właściwej treści (*b
 
 Istotne jest też rozróżnienie dwóch rzeczy:
 
-- **Nagłówki wiadomości** — zawierają informacje widoczne m.in. w polach `From`, `To`, `Subject`.
-- **Koperta SMTP (*SMTP envelope*)** — zawiera informacje wykorzystywane podczas transportu wiadomości, m.in. adres `MAIL FROM` i adresy odbiorców przekazywane w `RCPT TO`.
+- **Nagłówki wiadomości** - zawierają informacje widoczne m.in. w polach `From`, `To`, `Subject`.
+- **Koperta SMTP (*SMTP envelope*)** - zawiera informacje wykorzystywane podczas transportu wiadomości, m.in. adres `MAIL FROM` i adresy odbiorców przekazywane w `RCPT TO`.
 
 Te dane nie zawsze są identyczne. I właśnie dlatego sam adres widoczny w polu `From` nie wystarczy do potwierdzenia, kto faktycznie wysłał wiadomość.
 
@@ -94,15 +94,15 @@ Do wstępnej analizy nagłówków przydatne są m.in.:
 
 Sprawdzam przede wszystkim następujące pola:
 
-- [ ] **`From`** — kto jest widocznym nadawcą? Sprawdzam zarówno adres e-mail, jak i nazwę wyświetlaną. Ta druga może zostać dowolnie ustawiona i nie potwierdza tożsamości nadawcy.
-- [ ] **`Reply-To`** — na jaki adres zostanie skierowana odpowiedź? Jeżeli widoczny nadawca deklaruje, że reprezentuje bank, a odpowiedź prowadzi do zupełnie innej domeny, jest to sygnał wymagający sprawdzenia.
-- [ ] **`Return-Path`** — adres nadawcy na poziomie koperty SMTP, wykorzystywany m.in. do obsługi wiadomości zwrotnych. Porównuję go z pozostałymi danymi, ale pamiętam, że nie musi być identyczny z `From`.
-- [ ] **`To` / `CC` / `BCC`** — sprawdzam dostępnych odbiorców. Ważna uwaga: pole `BCC` jest zazwyczaj usuwane z dostarczanej wiadomości, dlatego jego brak jest normalny. Liczbę faktycznych odbiorców lepiej sprawdzić w narzędziach administracyjnych, np. w *message trace*.
-- [ ] **`Subject`** — czy temat sugeruje pilną płatność, reset hasła, blokadę konta lub inne nagłe zdarzenie? To częsty sposób wywierania presji na odbiorcy.
-- [ ] **`Date`** — kiedy wiadomość została wysłana? Sprawdzam, czy czas pasuje do kontekstu. Pamiętam jednak, że pole `Date` jest deklarowane przez nadawcę, więc nie traktuję go jako jedynego wiarygodnego źródła czasu.
-- [ ] **`Message-ID`** — identyfikator wiadomości. Przydatny przy korelowaniu zdarzeń i wyszukiwaniu tej samej wiadomości w systemach pocztowych.
-- [ ] **`Received`** — najważniejszy element przy odtwarzaniu trasy wiadomości. Sprawdzam serwery pośredniczące, adresy IP oraz znaczniki czasu.
-- [ ] **`Authentication-Results`** — sprawdzam wyniki SPF, DKIM i DMARC dodane przez serwer odbiorczy. Muszę jednak upewnić się, że analizuję wpis pochodzący z zaufanej infrastruktury, a nie pole spreparowane przez nadawcę.
+- [ ] **`From`** - kto jest widocznym nadawcą? Sprawdzam zarówno adres e-mail, jak i nazwę wyświetlaną. Ta druga może zostać dowolnie ustawiona i nie potwierdza tożsamości nadawcy.
+- [ ] **`Reply-To`** - na jaki adres zostanie skierowana odpowiedź? Jeżeli widoczny nadawca deklaruje, że reprezentuje bank, a odpowiedź prowadzi do zupełnie innej domeny, jest to sygnał wymagający sprawdzenia.
+- [ ] **`Return-Path`** - adres nadawcy na poziomie koperty SMTP, wykorzystywany m.in. do obsługi wiadomości zwrotnych. Porównuję go z pozostałymi danymi, ale pamiętam, że nie musi być identyczny z `From`.
+- [ ] **`To` / `CC` / `BCC`** - sprawdzam dostępnych odbiorców. Ważna uwaga: pole `BCC` jest zazwyczaj usuwane z dostarczanej wiadomości, dlatego jego brak jest normalny. Liczbę faktycznych odbiorców lepiej sprawdzić w narzędziach administracyjnych, np. w *message trace*.
+- [ ] **`Subject`** - czy temat sugeruje pilną płatność, reset hasła, blokadę konta lub inne nagłe zdarzenie? To częsty sposób wywierania presji na odbiorcy.
+- [ ] **`Date`** - kiedy wiadomość została wysłana? Sprawdzam, czy czas pasuje do kontekstu. Pamiętam jednak, że pole `Date` jest deklarowane przez nadawcę, więc nie traktuję go jako jedynego wiarygodnego źródła czasu.
+- [ ] **`Message-ID`** - identyfikator wiadomości. Przydatny przy korelowaniu zdarzeń i wyszukiwaniu tej samej wiadomości w systemach pocztowych.
+- [ ] **`Received`** - najważniejszy element przy odtwarzaniu trasy wiadomości. Sprawdzam serwery pośredniczące, adresy IP oraz znaczniki czasu.
+- [ ] **`Authentication-Results`** - sprawdzam wyniki SPF, DKIM i DMARC dodane przez serwer odbiorczy. Muszę jednak upewnić się, że analizuję wpis pochodzący z zaufanej infrastruktury, a nie pole spreparowane przez nadawcę.
 
 ### Jak czytać pole `Received`?
 
@@ -146,11 +146,11 @@ SPF, DKIM i DMARC to trzy mechanizmy, które pomagają ograniczyć podszywanie s
 
 **SPF:**
 
-- `pass` — serwer jest uprawniony do wysyłania wiadomości w ramach sprawdzanej domeny.
-- `softfail` — serwer nie jest autoryzowany, ale polityka domeny nie oznacza tego jako twardego odrzucenia.
-- `fail` — serwer nie przeszedł weryfikacji.
-- `none` — brak odpowiedniej polityki SPF.
-- `temperror` / `permerror` — odpowiednio błąd tymczasowy lub trwały podczas sprawdzania.
+- `pass` - serwer jest uprawniony do wysyłania wiadomości w ramach sprawdzanej domeny.
+- `softfail` - serwer nie jest autoryzowany, ale polityka domeny nie oznacza tego jako twardego odrzucenia.
+- `fail` - serwer nie przeszedł weryfikacji.
+- `none` - brak odpowiedniej polityki SPF.
+- `temperror` / `permerror` - odpowiednio błąd tymczasowy lub trwały podczas sprawdzania.
 
 **Ważne:** SPF nie sprawdza bezpośrednio domeny widocznej w `From`. Weryfikuje domenę z koperty SMTP. Dodatkowo przekazywanie wiadomości przez inne serwery (*forwarding*) może powodować problemy z wynikiem SPF.
 
@@ -171,9 +171,9 @@ W uproszczeniu: przynajmniej jeden z mechanizmów (SPF lub DKIM) musi przejść 
 
 Polityka domeny określa preferowany sposób postępowania z wiadomościami, które nie przejdą DMARC:
 
-- `p=none` — monitorowanie, bez żądania kwarantanny lub odrzucenia.
-- `p=quarantine` — prośba o potraktowanie wiadomości jako podejrzanej, np. przez skierowanie do spamu.
-- `p=reject` — prośba o odrzucenie wiadomości.
+- `p=none` - monitorowanie, bez żądania kwarantanny lub odrzucenia.
+- `p=quarantine` - prośba o potraktowanie wiadomości jako podejrzanej, np. przez skierowanie do spamu.
+- `p=reject` - prośba o odrzucenie wiadomości.
 
 Ostateczne działanie zależy również od decyzji serwera odbiorczego.
 
@@ -188,11 +188,11 @@ Po przeanalizowaniu nagłówków przechodzę do samej zawartości wiadomości. W
 
 ### Analiza linków
 
-- **Wyciągam linki bez klikania** — korzystam z **CyberChef**, narzędzi do ekstrakcji URL lub sprawdzam kod HTML wiadomości. Szczególną uwagę zwracam na odnośniki ukryte pod przyciskami, tekstami i obrazami.
-- **Porównuję widoczny tekst z faktycznym adresem URL** — przycisk może wyglądać jak oficjalny link do banku, a w rzeczywistości prowadzić do zupełnie innej domeny.
-- **Sprawdzam przekierowania** — skracacze linków i kolejne przekierowania mogą ukrywać końcową stronę docelową. Pomocne są narzędzia takie jak `wheregoes.com` lub `urlscan.io`.
-- **Sprawdzam domenę docelową** — zwracam uwagę na literówki, podejrzane subdomeny, Punycode i nietypowe rozszerzenia.
-- **Zwracam uwagę na *tracking pixels*** — niewidoczne elementy wiadomości mogą służyć do sprawdzania, czy wiadomość została otwarta. Sam *tracking pixel* nie jest jednak dowodem phishingu.
+- **Wyciągam linki bez klikania** - korzystam z **CyberChef**, narzędzi do ekstrakcji URL lub sprawdzam kod HTML wiadomości. Szczególną uwagę zwracam na odnośniki ukryte pod przyciskami, tekstami i obrazami.
+- **Porównuję widoczny tekst z faktycznym adresem URL** - przycisk może wyglądać jak oficjalny link do banku, a w rzeczywistości prowadzić do zupełnie innej domeny.
+- **Sprawdzam przekierowania** - skracacze linków i kolejne przekierowania mogą ukrywać końcową stronę docelową. Pomocne są narzędzia takie jak `wheregoes.com` lub `urlscan.io`.
+- **Sprawdzam domenę docelową** - zwracam uwagę na literówki, podejrzane subdomeny, Punycode i nietypowe rozszerzenia.
+- **Zwracam uwagę na *tracking pixels*** - niewidoczne elementy wiadomości mogą służyć do sprawdzania, czy wiadomość została otwarta. Sam *tracking pixel* nie jest jednak dowodem phishingu.
 
 > [!WARNING]
 > **Ważne:** analizując link, nie otwieram go ręcznie w zwykłej przeglądarce. Nawet samo odwiedzenie strony może ujawnić informacje o analityku, uruchomić przekierowanie lub doprowadzić do niepożądanej interakcji.
@@ -283,9 +283,9 @@ Ważny jest też kontekst. Podejrzana wiadomość wysłana do konta z uprawnieni
 
 ### Możliwe werdykty
 
-- **False Positive (FP)** — fałszywy alarm. System wykrył coś podejrzanego, ale po analizie okazuje się, że wiadomość jest bezpieczna, a detekcja była błędna.
-- **Benign True Positive (BTP)** — wykryte zdarzenie faktycznie pasuje do reguły, ale jest legalne lub autoryzowane, np. kontrolowana kampania phishingowa przeprowadzana przez dział bezpieczeństwa.
-- **True Positive (TP)** — potwierdzona złośliwa wiadomość lub próba phishingu, np. próba wyłudzenia danych logowania albo podszywanie się pod kontrahenta w celu uzyskania przelewu.
+- **False Positive (FP)** - fałszywy alarm. System wykrył coś podejrzanego, ale po analizie okazuje się, że wiadomość jest bezpieczna, a detekcja była błędna.
+- **Benign True Positive (BTP)** - wykryte zdarzenie faktycznie pasuje do reguły, ale jest legalne lub autoryzowane, np. kontrolowana kampania phishingowa przeprowadzana przez dział bezpieczeństwa.
+- **True Positive (TP)** - potwierdzona złośliwa wiadomość lub próba phishingu, np. próba wyłudzenia danych logowania albo podszywanie się pod kontrahenta w celu uzyskania przelewu.
 
 Terminologia BTP może różnić się między organizacjami, dlatego zawsze warto trzymać się klasyfikacji przyjętej w wewnętrznym playbooku.
 
@@ -375,3 +375,7 @@ co wzbudziło podejrzenia i jaki był wynik analizy.]
 
 6. Rekomendacje dla L2:
 - [Np. przesz
+
+---
+
+> **Nota o repozytorium:** Treści merytoryczne powstały na podstawie moich własnych notatek i laboratoriów edukacyjnych (m.in. ścieżki TryHackMe). Narzędzia AI wykorzystałem pomocniczo do redakcji językowej, poprawy interpunkcji, ujednolicenia struktury oraz formatowania w Markdownie.
