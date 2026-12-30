@@ -375,7 +375,7 @@ co wzbudziło podejrzenia i jaki był wynik analizy.]
 
 6. Rekomendacje dla L2:
 - [Np. przesz
-
+```
 ---
 
 > **Nota o repozytorium:** Treści merytoryczne powstały na podstawie moich własnych notatek i laboratoriów edukacyjnych (m.in. ścieżki TryHackMe). Narzędzia AI wykorzystałem pomocniczo do redakcji językowej, poprawy interpunkcji, ujednolicenia struktury oraz formatowania w Markdownie.
